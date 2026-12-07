@@ -6,8 +6,8 @@ TimRedfin is a Python project that interacts with the Redfin API to fetch neighb
 ## Installation
 1. Clone the repository:
     ```sh
-    git clone # TODO update when uploaded
-    cd # TODO
+    git clone https://github.com/Pogo-2/redfin_Neighborhood_browser.git
+    cd redfin_Neighborhood_browser
     ```
 
 2. Create a virtual environment:
@@ -31,7 +31,7 @@ TimRedfin is a Python project that interacts with the Redfin API to fetch neighb
     ```
 
 ## Usage
-1. Set up environment variables for Redfin credentials:
+1. Set up environment variables for Redfin credentials (see `sample.env`; never commit a real `.env`):
     ```sh
     export REDFIN_EMAIL=your_email
     export REDFIN_PWD=your_password
@@ -39,7 +39,7 @@ TimRedfin is a Python project that interacts with the Redfin API to fetch neighb
 
 2. Run the Streamlit app:
     ```sh
-    streamlit run main.py
+    streamlit run run_streamlit.py
     ```
 
 3. Use the input field to search for a neighborhood and get the region ID.
