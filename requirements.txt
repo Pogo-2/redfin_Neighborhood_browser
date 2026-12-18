@@ -5,3 +5,5 @@ scrapfly-sdk
 pytest
 streamlit
 scipy
+requests
+python-dotenv
