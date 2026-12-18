@@ -52,14 +52,18 @@ class TestTimRedfin:
 
     @patch('requests.Session')
     def test_call_redfin_for_hood_data(self, mock_session):
-        mock_session_instance = mock_session.return_value
-        mock_session_instance.get.return_value.text = 'response text'
+        # The code opens the session with `with`, and decodes the raw bytes.
+        mock_session_instance = mock_session.return_value.__enter__.return_value
+        mock_session_instance.get.return_value.content = b'response text'
         
         tim_redfin = TimRedfin()
         url =f"https://www.redfin.com/stingray/api/gis-csv?al=3&has_deal=false&has_dishwasher=false&has_laundry_facility=false&has_laundry_hookups=false&has_parking=false&has_pool=false&has_short_term_lease=false&include_pending_homes=false&isRentals=false&is_furnished=false&is_income_restricted=false&is_senior_living=false&market=dallas&num_homes=350&ord=redfin-recommended-asc&page_number=1&pool=false&region_id=123&region_type=1&sf=1,2,3,5,6,7&status=9&travel_with_traffic=false&travel_within_region=false&uipt=1,2,3,4,5,6,7,8&utilities_included=false&v=8"
 
         response = tim_redfin._call_redfin_for_hood_data(url)
-        
-        print(response.text)
+
         assert response == 'response text'
-        mock_session_instance.get.assert_called_once_with(url)
+        # Logs in first, then fetches the CSV.
+        mock_session_instance.post.assert_called_once()
+        assert 'api-login' in mock_session_instance.post.call_args.args[0]
+        mock_session_instance.get.assert_called_once()
+        assert mock_session_instance.get.call_args.args[0] == url
